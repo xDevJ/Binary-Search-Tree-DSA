@@ -341,24 +341,24 @@ export default class Tree{
         else return Math.max(lh, rh) + 1;
           
     }
-    rebalanced(){
-        let newTree;
+    rebalanced(callback){
+        
 
-        newTree = new Tree(this.rebalanceTree(this.root));
-
-        console.log(newTree);
+        const rebalanceTree = (node) => {
+            if(!node) return;
+            rebalanceTree(node.left);
+            rebalanceTree(node.right);
+            callback(node.value);
+        }
+        rebalanceTree(this.root);
+       
     }
-    rebalanceTree(node){
-        //use a traversal method to provide a new array to the buildTree() function.
-        let arr  = [];
+    
+        
+        
 
-        if(node === null) return null;
-        this.rebalanceTree(node.left);
-        this.rebalanceTree(node.right);
-        arr.push(node.value);
-
-        return arr;
-    }
+        
+    
 }
 
 
