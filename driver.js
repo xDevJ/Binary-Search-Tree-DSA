@@ -13,10 +13,16 @@ function randomNumArr(count, max){
 }
 
 
-const BST = new tree(randomNumArr(10, 100));
+//const BST = new tree(randomNumArr(10, 100));
+let BST =  new tree([27, 8, 9, 56, 1, 49, 57, 58, 39]);
 let preOrder = [];
 let postOrder = [];
 let inOrder = [];
+
+// the tree class function takes in an array
+let rebalanceArr = [];
+
+BST.delete(1);
 BST.preOrderForEach((value) => {
     preOrder.push(value);
 });
@@ -28,12 +34,23 @@ BST.inOrderForEach((value) => {
 })
 console.log(BST);
 
+
+
+
+//const BST2 = new tree(rebalanceArr);
+
+
 console.log(BST.isBalanced());
 console.log(`preOrder: ${preOrder}`);
 console.log(`postOrder : ${postOrder}`);
 console.log(`inOrder : ${inOrder}`);
 
+BST.rebalanced((value) => {
+    rebalanceArr.push(value);
+    BST = new tree(rebalanceArr);
+});
 
+console.log(BST.isBalanced());
 
 
 
